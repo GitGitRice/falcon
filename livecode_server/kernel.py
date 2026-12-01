@@ -98,6 +98,8 @@ class Kernel:
                 "Memory": 100*1024*1024,
                 "CPUQuota": 50000,
                 "CPUPeriod": 100000,
+                # Added: learner code gets no network access.
+                "NetworkMode": "none",
             }
         }
         container = await docker.containers.create(

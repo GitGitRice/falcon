@@ -1,0 +1,7 @@
+# Falcon config for the CS degree LMS trial. Used with FALCON_CONFIG_FILE=config.yml.
+# Runtimes not listed here fall back to the defaults in livecode_server/config.py.
+runtimes:
+  java:
+    image: cs-lms/falcon-java
+    command: []
+    code_filename: Main.java
