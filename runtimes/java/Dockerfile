@@ -11,6 +11,9 @@ ADD --chmod=644 \
     /opt/junit/junit.jar
 COPY FalconJUnit.java /opt/junit/src/FalconJUnit.java
 RUN javac -cp /opt/junit/junit.jar -d /opt/junit/runner /opt/junit/src/FalconJUnit.java
+# The run container runs as Falcon's user, not root. ADD --chmod also gave the folder /opt/junit the mode 644,
+# so open the folders and files for reading.
+RUN chmod -R a+rX /opt/junit
 
 COPY run.sh /run.sh
 RUN chmod +x /run.sh

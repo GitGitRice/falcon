@@ -1,0 +1,36 @@
+# Exact package versions for Falcon: `pip freeze` of the working .venv on the server (Python 3.14.4), read on 2026-12-02.
+# The step falcon (CS/site/server-setup.sh) installs this file, not requirements.txt. Plan test 33 compares the two.
+aiodocker==0.27.0
+aiofiles==25.1.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+anyio==4.16.0
+attrs==26.1.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+flake8==7.5.0
+frozenlist==1.8.0
+h11==0.16.0
+httptools==0.9.0
+idna==3.20
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+mccabe==0.7.0
+multidict==7.2.1
+propcache==0.5.4
+pycodestyle==2.15.0
+pyflakes==4.1.0
+python-dotenv==1.2.4
+python-multipart==0.0.34
+PyYAML==6.0.4
+requests==2.34.2
+starlette==1.10.0
+typing_extensions==4.16.0
+urllib3==2.8.0
+uvicorn==0.55.0
+uvloop==0.23.0
+watchfiles==1.3.0
+websockets==17.4
+yarl==1.25.1

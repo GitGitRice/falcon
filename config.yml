@@ -5,3 +5,12 @@ runtimes:
     image: cs-lms/falcon-java
     command: []
     code_filename: Main.java
+
+# Our copy: the limits of a run (plan: CS/MAP.md, slice 2, plan session "Falcon: file names, limits, and who may
+# call it", 2026-12-02; read by config.get_limits). Each run container also gets: the user ID of the Falcon service
+# (not root), CapDrop ALL, no network, 100 MB memory, half a CPU, AutoRemove.
+limits:
+  max_output_bytes: 262144
+  max_seconds: 20
+  max_parallel: 3
+  pids_limit: 128

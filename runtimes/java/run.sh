@@ -18,7 +18,7 @@
 # Compiler messages are shown only when compiling fails, so that warnings do not
 # end up in the output that the LMS compares. The program gets a small heap
 # (Falcon gives each container 100 MB) and is stopped after 10 seconds
-# (timeout exit code 124).
+# (timeout exit code 124; `-k 2`: a kill 2 s after the stop signal, for a program that ignores it).
 STDIN_FILE=/app/stdin
 [ -f "$STDIN_FILE" ] || STDIN_FILE=/dev/null
 JAVA_OPTS="-Xmx64m -Xss1m -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
@@ -34,7 +34,7 @@ if [ -f "$TEST_FILE" ]; then
     exit 1
   fi
   # shellcheck disable=SC2086 # JAVA_OPTS is a list of options
-  exec timeout 10 java $JAVA_OPTS -cp "$JUNIT_JAR:/opt/junit/runner:$CLASSES" \
+  exec timeout -k 2 10 java $JAVA_OPTS -cp "$JUNIT_JAR:/opt/junit/runner:$CLASSES" \
        FalconJUnit "$CLASSES"
 fi
 
@@ -74,4 +74,4 @@ if ! javac -J-Xmx64m -J-XX:+UseSerialGC -J-XX:TieredStopAtLevel=1 \
   cat /tmp/javac.log
   exit 1
 fi
-exec timeout 10 java $JAVA_OPTS -cp "$CLASSES" "$MAIN_CLASS" < "$STDIN_FILE"
+exec timeout -k 2 10 java $JAVA_OPTS -cp "$CLASSES" "$MAIN_CLASS" < "$STDIN_FILE"

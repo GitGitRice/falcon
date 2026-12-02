@@ -70,3 +70,29 @@ def get_runtime(name):
 
 def has_runtime(name):
     return get_runtime(name) is not None
+
+
+# Our copy: the limits of a run (plan: CS/MAP.md, slice 2, plan session "Falcon: file names, limits, and who may
+# call it"; plan tests R4, R5, R8, R9). Values come from the key "limits" of the config file; config.yml holds them.
+class Limits:
+    """max_output_bytes: Falcon stops the container and sends one write message
+         "\\n[Falcon: output cut at <n> bytes]\\n" (file stdout), then the exitstatus.
+       max_seconds: Falcon stops the container this long after its start (compile and run) and sends one write
+         message "\\n[Falcon: stopped after <n> s]\\n" (file stdout), then the exitstatus.
+       max_parallel: at most this many run containers at once; a later request waits in line (no refusal).
+       pids_limit: the Docker PidsLimit of a run container."""
+    def __init__(self, max_output_bytes: int, max_seconds: int, max_parallel: int, pids_limit: int):
+        self.max_output_bytes = max_output_bytes
+        self.max_seconds = max_seconds
+        self.max_parallel = max_parallel
+        self.pids_limit = pids_limit
+
+
+def get_limits() -> Limits:
+    """The limits of the config file. A missing key raises KeyError at start: Falcon never runs without limits."""
+    values = CONFIG["limits"]
+    return Limits(
+        max_output_bytes=int(values["max_output_bytes"]),
+        max_seconds=int(values["max_seconds"]),
+        max_parallel=int(values["max_parallel"]),
+        pids_limit=int(values["pids_limit"]))
